@@ -30,9 +30,23 @@ Some skills call others. Install the ones they need too:
 
 ```bash
 git clone https://github.com/voltcrash/skills.git
-for s in skills/*/; do cp -R "${s%/}" ~/.claude/skills/; done  # Claude Code
-for s in skills/*/; do cp -R "${s%/}" ~/.codex/skills/; done  # Codex
-for s in skills/*/; do cp -R "${s%/}" ~/.gemini/config/skills/; done  # Antigravity
+./skills/install.sh
+```
+
+This copies the skills to `~/.agents/skills`, which Codex reads directly, and
+links each one into Claude Code and Antigravity. It never replaces a skill
+folder you already have in those two; it skips it and tells you.
+
+To update, run `git -C skills pull`, then `./skills/install.sh` again. Updating
+overwrites any edits you made in `~/.agents/skills`.
+
+If you copied these skills into `~/.codex/skills` before, delete those copies so
+Codex does not list them twice.
+
+Prefer not to clone? With Node installed, this does much the same:
+
+```bash
+npx skills add voltcrash/skills -g
 ```
 
 ## Requirements
@@ -45,9 +59,10 @@ for s in skills/*/; do cp -R "${s%/}" ~/.gemini/config/skills/; done  # Antigrav
 
 ## Make them yours
 
-These are starting points. Edit them. Put personal settings, like which models
-sit on your council, in your `CLAUDE.md` or `AGENTS.md`, so you can update the
-skills without losing them.
+These are starting points. Put personal settings, like which models sit on your
+council, in your `CLAUDE.md` or `AGENTS.md`, so you can update the skills
+without losing them. To change a skill itself, fork this repo and install from
+your fork.
 
 ## License
 
