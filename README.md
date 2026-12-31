@@ -1,4 +1,4 @@
-# vstack
+# skills
 
 The agent skills I use every day, cleaned up so anyone can use them. They work
 in Claude Code and Codex. Some use [T3 Code](https://github.com/pingdotgg/t3code)
@@ -30,10 +30,10 @@ Some skills call others. Install the ones they need too:
 ## Install
 
 ```bash
-git clone https://github.com/voltcrash/vstack.git
-cp -R vstack/skills/* ~/.claude/skills/   # Claude Code
-cp -R vstack/skills/* ~/.codex/skills/    # Codex
-cp -R vstack/skills/* ~/.gemini/config/skills/  # Antigravity
+git clone https://github.com/voltcrash/skills.git
+for s in skills/*/; do cp -R "${s%/}" ~/.claude/skills/; done  # Claude Code
+for s in skills/*/; do cp -R "${s%/}" ~/.codex/skills/; done  # Codex
+for s in skills/*/; do cp -R "${s%/}" ~/.gemini/config/skills/; done  # Antigravity
 ```
 
 ## Requirements
